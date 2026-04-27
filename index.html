@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Interactive rating component</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-orange: hsl(25, 97%, 53%);
+      --white: hsl(0, 100%, 100%);
+      --grey-500: hsl(217, 12%, 63%);
+      --grey-900: hsl(213, 19%, 18%);
+      --grey-950: hsl(216, 12%, 8%);
+      --body-font: 'Overpass', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: var(--grey-950);
+      font-family: var(--body-font);
+      font-size: 15px;
+      color: var(--white);
+      padding: 20px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, var(--grey-900) 0%, rgba(18, 20, 23, 1) 100%);
+      width: 100%;
+      max-width: 412px;
+      border-radius: 25px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      color: var(--grey-500);
+      line-height: 1.6;
+      margin: 0 0 24px 0;
+    }
+
+    .icon-container {
+      background-color: rgba(255, 255, 255, 0.05);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .rating-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .rating-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--grey-500);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .rating-btn:hover {
+      background-color: var(--grey-500);
+      color: var(--white);
+    }
+
+    .rating-btn.selected {
+      background-color: var(--primary-orange);
+      color: var(--white);
+    }
+
+    .submit-btn {
+      background-color: var(--primary-orange);
+      color: var(--white);
+      border: none;
+      border-radius: 25px;
+      padding: 16px;
+      width: 100%;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--white);
+      color: var(--primary-orange);
+    }
+
+    #thank-you-state {
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .thank-you-illustration {
+      margin: 10px 0 32px 0;
+    }
+
+    .selected-rating-tag {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--primary-orange);
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 375px) {
+      .card {
+        padding: 24px;
+        border-radius: 15px;
+      }
+      
+      .icon-container, .rating-btn {
+        width: 40px;
+        height: 40px;
+      }
+      
+      h1, h2 {
+        font-size: 24px;
+      }
+      
+      p {
+        font-size: 14px;
+      }
+    }
+
+    .attribution {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      font-size: 0.6875rem;
+      text-align: center;
+      color: var(--grey-500);
+    }
+    .attribution a {
+      color: var(--primary-orange);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <div class="card">
+      <div id="rating-state" class="card-content">
+        <div class="icon-container">
+          <svg width="17" height="16" xmlns="http://www.w3.org/2000/svg"><path d="m9.067.43 1.99 4.031 4.449.647-3.22 3.138.76 4.43-3.979-2.091-3.979 2.091.76-4.43-3.22-3.138 4.449-.647L9.067.43Z" fill="#FC7614" fill-rule="nonzero"/></svg>
+        </div>
+        
+        <h1>How did we do?</h1>
+        
+        <p>
+          Please let us know how we did with your support request. All feedback is appreciated 
+          to help us improve our offering!
+        </p>
+
+        <div class="rating-buttons">
+          <button class="rating-btn">1</button>
+          <button class="rating-btn">2</button>
+          <button class="rating-btn">3</button>
+          <button class="rating-btn">4</button>
+          <button class="rating-btn">5</button>
+        </div>
+
+        <button id="submit-btn" class="submit-btn">Submit</button>
+      </div>
+      <div id="thank-you-state" class="card-content">
+        <div class="thank-you-illustration">
+          <svg width="162" height="108" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><circle fill="#2D3A49" cx="81" cy="54" r="54"/><path d="M49 53a2 2 0 01-2-2v-4.14C47 38.653 52.88 32.188 60.1 32.006A2.001 2.001 0 0162.112 34v13a2 2 0 01-2 2H49z" fill="#FC7614"/><path d="M120 74a2 2 0 01-2 2h-6.14c-8.207 0-14.672-5.88-14.854-13.1a2 2 0 011.994-2.012h13a2 2 0 012 2v13a2.001 2.001 0 012 2" fill="#FC7614"/><rect fill="#3C4C5D" x="80" y="32" width="22" height="44" rx="2"/><path d="M84 35.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3zM84 42.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3zM84 49.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3zM84 56.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3zM84 63.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3zM84 70.5h14a1.5 1.5 0 110 3h-14a1.5 1.5 0 010-3z" fill="#FFF" fill-opacity=".6"/><circle fill="#FFF" fill-opacity=".3" cx="106.5" cy="54.5" r="3.5"/><path d="M130 54a20 20 0 10-40 0 20.001 20.001 0 0040 0Z" fill="#FFF" fill-opacity=".1"/><circle fill="#FC7614" cx="110" cy="54" r="10"/><path d="M110 49a5 5 0 110 10 5 5 0 010-10Z" fill="#FFF"/></g></svg>
+        </div>
+
+        <div class="selected-rating-tag">
+          You selected <span id="rating-value">?</span> out of 5
+        </div>
+
+        <h2>Thank you!</h2>
+
+        <p>
+          We appreciate you taking the time to give a rating. If you ever need more support, 
+          don’t hesitate to get in touch!
+        </p>
+      </div>
+      </div>
+  </main>
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">sparkson</a>.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const ratingButtons = document.querySelectorAll('.rating-btn');
+      const submitButton = document.getElementById('submit-btn');
+      const ratingValueSpan = document.getElementById('rating-value');
+      const ratingState = document.getElementById('rating-state');
+      const thankYouState = document.getElementById('thank-you-state');
+      let selectedRating = null;
+
+      ratingButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          ratingButtons.forEach(btn => btn.classList.remove('selected'));
+          this.classList.add('selected');
+          selectedRating = this.textContent;
+        });
+      });
+
+      submitButton.addEventListener('click', function() {
+        if (selectedRating !== null) {
+          ratingValueSpan.textContent = selectedRating;
+          ratingState.style.display = 'none';
+          thankYouState.style.display = 'flex';
+        } else {
+          alert('Please select a rating before submitting.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
